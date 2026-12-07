@@ -1,0 +1,54 @@
+{
+  "english": [
+    {
+      "model": "Logistic Regression",
+      "test_rows": 8098,
+      "accuracy": 0.9464,
+      "precision": 0.9516,
+      "recall": 0.9408,
+      "f1": 0.9461
+    },
+    {
+      "model": "Random Forest",
+      "test_rows": 8098,
+      "accuracy": 0.9112,
+      "precision": 0.9205,
+      "recall": 0.9003,
+      "f1": 0.9103
+    },
+    {
+      "model": "SVM",
+      "test_rows": 8098,
+      "accuracy": 0.9536,
+      "precision": 0.9558,
+      "recall": 0.9511,
+      "f1": 0.9535
+    }
+  ],
+  "arabic": [
+    {
+      "model": "Logistic Regression",
+      "test_rows": 387,
+      "accuracy": 0.8398,
+      "precision": 0.8451,
+      "recall": 0.8761,
+      "f1": 0.8604
+    },
+    {
+      "model": "Random Forest",
+      "test_rows": 387,
+      "accuracy": 0.7235,
+      "precision": 0.8208,
+      "recall": 0.6514,
+      "f1": 0.7263
+    },
+    {
+      "model": "SVM",
+      "test_rows": 387,
+      "accuracy": 0.8346,
+      "precision": 0.8407,
+      "recall": 0.8716,
+      "f1": 0.8559
+    }
+  ]
+}

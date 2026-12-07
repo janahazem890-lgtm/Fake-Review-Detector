@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fake Review Detector</title>
+  <style>
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 6px 0;
+    }
+    .notice {
+      background: #fef3c7;
+      border: 1px solid #d97706;
+      color: #92400e;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .status {
+      font-size: 12px;
+      margin-bottom: 10px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #e5e7eb;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 64px;
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    button.secondary {
+      background: #059669;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .result {
+      margin-top: 10px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+    }
+    .tip {
+      font-size: 11px;
+      color: #4b5563;
+      margin: 8px 0;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 6px 0 0 0;
+      font-size: 11px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <h1>Fake Review Detector</h1>
+  <div class="notice">
+    <strong>Estimate only:</strong> Scores are probabilistic estimates from our local SVM model, not a final verdict.
+  </div>
+  <div id="server-status" class="status">Checking Railway cloud server...</div>
+
+  <div class="btn-row">
+    <button id="scan-page-btn" class="secondary" type="button">Scan Reviews on Page</button>
+  </div>
+
+  <div class="tip">
+    Auto-scans Amazon, Noon, Jumia, and Vezeeta Egypt. Or highlight any review on any site and right-click -&gt; <strong>Check fake review estimate</strong>.
+  </div>
+
+  <label for="review-input"><strong>Selected / manual review (English or Arabic):</strong></label>
+  <textarea id="review-input" placeholder="Highlight text on a page or type here..."></textarea>
+  <button id="check-btn" type="button" style="margin-top: 8px;">Estimate Fake Probability</button>
+
+  <div id="result-box" class="result"></div>
+
+  <p style="margin: 12px 0 4px 0; font-weight: 600; font-size: 12px;">Known Limitations</p>
+  <ul>
+    <li>Not 100% accurate; very short or very enthusiastic reviews may be misjudged.</li>
+    <li>Arabic training data (AFRD) is smaller than English, so variance is higher.</li>
+    <li>Training datasets may differ from live Egyptian e-commerce / Vezeeta reviews.</li>
+  </ul>
+
+  <script src="popup.js"></script>
+</body>
+</html>

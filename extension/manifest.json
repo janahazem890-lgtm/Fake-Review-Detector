@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Fake Review Detector (Estimate)",
+  "version": "2.0.0",
+  "description": "SVM-powered fake-review probability badges on Amazon, Noon, Jumia, and Vezeeta Egypt, plus right-click checks on any site. Estimates only, not final verdicts.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab", "contextMenus", "scripting"],
+  "host_permissions": [
+    "https://machine-learning-project-production-01953412.up.railway.app/*",
+    "http://127.0.0.1:5000/*",
+    "http://localhost:5000/*",
+    "https://*.amazon.com/*",
+    "https://*.amazon.eg/*",
+    "https://*.amazon.sa/*",
+    "https://*.amazon.ae/*",
+    "https://*.amazon.co.uk/*",
+    "https://*.amazon.de/*",
+    "https://*.amazon.fr/*",
+    "https://noon.com/*",
+    "https://*.noon.com/*",
+    "https://*.jumia.com.eg/*",
+    "https://*.jumia.com/*",
+    "https://vezeeta.com/*",
+    "https://*.vezeeta.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fake Review Detector (Estimate)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.amazon.com/*",
+        "https://*.amazon.eg/*",
+        "https://*.amazon.sa/*",
+        "https://*.amazon.ae/*",
+        "https://*.amazon.co.uk/*",
+        "https://*.amazon.de/*",
+        "https://*.amazon.fr/*",
+        "https://noon.com/*",
+        "https://*.noon.com/*",
+        "https://*.jumia.com.eg/*",
+        "https://*.jumia.com/*",
+        "https://vezeeta.com/*",
+        "https://*.vezeeta.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
