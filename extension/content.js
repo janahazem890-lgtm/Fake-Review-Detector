@@ -32,15 +32,6 @@
     'article[class*="review" i]'
   ].join(",");
 
-  const VEZEETA_REVIEW_SELECTOR = [
-    '[data-testid*="review" i]',
-    '[data-qa*="review" i]',
-    '[class*="review" i]',
-    '[class*="comment" i]',
-    '[class*="feedback" i]',
-    '[class*="patientComment" i]'
-  ].join(",");
-
   const NOISE_TEXT_RE =
     /^(helpful|report|verified purchase|verified buyer|yes|no|see more|read more|show more|all reviews|customer reviews|product reviews|ratings?\s*&?\s*reviews?|write a review|sort by|filter|most helpful|most recent|\d+(\.\d+)?\s*(out of|\/)\s*5|\d+\s*stars?|مفيد|إبلاغ|شراء مؤكد|تقييمات المنتج|آراء العملاء|مراجعات)$/i;
 
@@ -54,8 +45,10 @@
     return { bg: "#def7ec", border: "#059669", text: "#03543f", level: "Low" };
   }
 
-  function renderBadge(container, result) {
-    if (container.querySelector(".frd-estimate-badge")) return;
+  function renderBadge(anchor, result, place = "prepend") {
+    const host = place === "before" ? anchor.parentElement : anchor;
+    if (!host || host.querySelector(":scope > .frd-estimate-badge")) return;
+    if (anchor.previousElementSibling?.classList?.contains("frd-estimate-badge")) return;
 
     const prob = Number(
       result.fake_probability ?? (result.prediction === 1 ? 0.8 : 0.2)
@@ -75,10 +68,19 @@
       `color:${style.text}`,
       "border-radius:6px",
       "padding:6px 10px",
-      "margin:6px 0",
+      "margin:8px 0",
       "font-size:12px",
       "line-height:1.4",
-      "font-family:system-ui,-apple-system,sans-serif"
+      "font-family:system-ui,-apple-system,sans-serif",
+      "display:block",
+      "width:100%",
+      "max-width:100%",
+      "box-sizing:border-box",
+      "position:relative",
+      "clear:both",
+      "z-index:2",
+      "white-space:normal",
+      "overflow:visible"
     ].join(";");
 
     const title = document.createElement("strong");
@@ -92,7 +94,38 @@
     details.textContent = words;
 
     badge.append(title, note, details);
-    container.prepend(badge);
+    if (place === "before") host.insertBefore(badge, anchor);
+    else host.prepend(badge);
+  }
+
+  function isVezeeta() {
+    return (
+      location.hostname === "vezeeta.com" ||
+      location.hostname.endsWith(".vezeeta.com")
+    );
+  }
+
+  function findVezeetaTargets() {
+    const targets = [];
+    const seen = new Set();
+
+    function add(container, body) {
+      if (!container || !body || seen.has(container)) return;
+      if (container.closest("nav, header, footer")) return;
+      seen.add(container);
+      targets.push({ container, body, place: "before" });
+    }
+
+    document.querySelectorAll('[itemprop="review"]').forEach((card) => {
+      add(card, card.querySelector('[itemprop="reviewBody"]'));
+    });
+
+    document.querySelectorAll('[class*="ReviewCard"]').forEach((card) => {
+      if (card.closest('[itemprop="review"]')) return;
+      add(card, card.querySelector('[class*="ReviewDescription"]'));
+    });
+
+    return targets;
   }
 
   function requestPrediction(text) {
@@ -171,22 +204,7 @@
   }
 
   function findReviewTargets() {
-    // 1. Vezeeta Egypt
-    if (
-      location.hostname === "vezeeta.com" ||
-      location.hostname.endsWith(".vezeeta.com")
-    ) {
-      const cards = Array.from(document.querySelectorAll(VEZEETA_REVIEW_SELECTOR));
-      if (cards.length) {
-        return cards.map((card) => {
-          const body =
-            card.querySelector(
-              '[data-testid*="review" i], [data-testid*="comment" i], [class*="review-text" i], [class*="reviewText" i], [class*="comment" i], [class*="feedback" i], p'
-            ) || card;
-          return { container: card, body };
-        });
-      }
-    }
+    if (isVezeeta()) return findVezeetaTargets();
 
     // 2. Amazon exact markup
     const amazonNodes = Array.from(document.querySelectorAll(AMAZON_REVIEW_SELECTOR));
@@ -232,7 +250,7 @@
       delete container.dataset.frdProcessed;
       return 0;
     }
-    renderBadge(body, data);
+    renderBadge(body, data, target.place || "prepend");
     return 1;
   }
 

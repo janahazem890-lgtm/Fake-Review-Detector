@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Fake Review Detector (Estimate)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SVM-powered fake-review probability badges on Amazon, Noon, Jumia, and Vezeeta Egypt, plus right-click checks on any site. Estimates only, not final verdicts.",
   "icons": {
     "16": "icons/icon16.png",
